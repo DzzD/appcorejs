@@ -83,21 +83,17 @@ Optional model options:
 - `--intro` requires `--front`
 - `--ext` requires `--front`
 
-## Agent files
+## Agent skill
 
-By default, `app-core` synchronizes framework agent documentation files from:
+On initialization and updates, `app-core` installs the [AppCoreJS skill](../.agents/skills/appcorejs/SKILL.md) at
+`<target>/.agents/skills/appcorejs/` for GitHub Copilot and OpenCode. Updates refresh the bundled guides.
 
-```text
-src/agent/
-```
+Projects with the legacy `agent/appcorejs/` directory are migrated automatically. Files with matching content are
+deduplicated, and legacy files with no name conflict are moved into the skill. If a legacy file differs from a file
+already at the new path, it is kept next to that file with a `.legacy` suffix (or `.legacy-2`, etc. if needed).
+The old `agent/appcorejs/` and `agent/` directories are removed if empty. Other skills and `AGENTS.md` files are left untouched.
 
-to:
-
-```text
-<target>/agent/appcorejs/
-```
-
-Use `--no-agent-files` to disable this synchronization.
+Use `--no-agent-files` to skip both skill synchronization and legacy migration.
 
 ## Synchronization summary
 

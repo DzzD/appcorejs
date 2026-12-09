@@ -10,7 +10,7 @@
 | `<project>/public/core/` | Replaced by frontend synchronization | Never edit |
 | `<project>/public/app/` | Copied without overwrite | Modify application-wide frontend behavior |
 | `<project>/public/` outside `core/` and `app/` | Project-owned | Put project frontend resources here |
-| `agent/appcorejs/` | Re-synchronized documentation | Read only; edit the framework source documentation instead |
+| `.agents/skills/appcorejs/` | Framework-managed [agent skill](./SKILL.md) | Edit bundled guides in the framework source, not the generated copy |
 
 Files marked `ONE-SHOT GENERATED FILE` are created only when missing. They are intended to be freely modified after their first generation.
 

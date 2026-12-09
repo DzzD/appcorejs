@@ -58,4 +58,4 @@ Do not call PostgreSQL or `DbConnector.query()` directly from a route except for
 
 Register databases through `DbManager.addDatabase(...)` before `server.start()`. The configured database name must match the name passed to `DbQueryObject` and generated model metadata.
 
-Use `APPCOREJS-HELLO-WORLD.md` for a complete minimal route backed by PostgreSQL.
+Use the [Hello World guide](./APPCOREJS-HELLO-WORLD.md) for a complete minimal route backed by PostgreSQL.

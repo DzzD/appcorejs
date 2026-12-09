@@ -189,7 +189,7 @@ function printUsage()
             depend on --dbuser     : mandatory db user
                      --dbpassword  : mandatory db password
                      --dbname      : mandatory db name
---no-agent-files disable copy of framework agent documentation files
+--no-agent-files skip AppCoreJS agent skill synchronization and migration
 --dbhost    optional db host (default: localhost)
 --dbport    optional db port (default: 5432)
 --dboptions optional PostgreSQL connection options

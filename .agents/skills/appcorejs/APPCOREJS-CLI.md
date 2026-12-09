@@ -20,7 +20,7 @@ Minimal generation reference for application development.
 - `--front`: synchronize `<project>/public` layers.
 - `--server`: create/synchronize server entry and project server class.
 - `--model`: generate ORM model files from database metadata.
-- Agent files are synchronized by default from `src/agent` to `<target>/agent/appcorejs`.
+- The [AppCoreJS agent skill](./SKILL.md) is synchronized by default into `.agents/skills/appcorejs/` in the target root.
 - `--no-agent-files`: disable agent file synchronization.
 - `--target <dir>`: optional destination root; default is current directory.
 - `--model-prefix <prefix>`: model class prefix; defaults to the database name.
