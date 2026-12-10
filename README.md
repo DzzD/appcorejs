@@ -216,6 +216,16 @@ Direct access:
 * [006 - Frontend](./docs/006-0-frontend.md)
 * [007 - Examples](./docs/007-examples.md)
 
+### Coding Agents
+
+The `app-core` CLI installs the [AppCoreJS skill](./.agents/skills/appcorejs/SKILL.md) in `.agents/skills/appcorejs/` under the target directory. To make the skill part of your project's default instructions, add an `AGENTS.md` at the project root (or update the existing one) with a rule like this:
+
+```markdown
+Before making changes to this codebase, use the [AppCoreJS skill](./.agents/skills/appcorejs/SKILL.md) and read the guides it recommends for the task.
+```
+
+If you generated the application in a separate target directory, adjust the link to point to the skill from your `AGENTS.md`.
+
 ---
 
 ## Author
