@@ -183,6 +183,25 @@ export class CoreDbObject
     return this._searchConnector.recordCount();
   }
 
+  /** Retourne les champs dont la valeur diffère de la valeur initiale. */
+  getChangedFields()
+  {
+    const changedFields = [];
+    for (const fieldMeta of Object.values(this._fields))
+    {
+      const attributeName = fieldMeta.attributeName;
+      const currentValue  = this[attributeName];
+      const originalValue = this['_' + attributeName];
+
+      if (currentValue !== originalValue)
+      {
+        changedFields.push({ columnName: fieldMeta.columnName, attributeName, fieldMeta });
+      }
+    }
+
+    return changedFields;
+  }
+
   /**
    * Sauvegarde l'objet (INSERT ou UPDATE).
    *
@@ -199,22 +218,8 @@ export class CoreDbObject
       return false;
     }
 
-    //list changed fields
-    const changedFields = [];
-    for (const fieldMeta of Object.values(this._fields))
-    {
-      const attributeName = fieldMeta.attributeName;
-      const currentValue  = this[attributeName];
-      const originalValue = this['_' + attributeName];
-
-      if (currentValue !== originalValue)
-      {
-        changedFields.push({ columnName: fieldMeta.columnName, attributeName, fieldMeta });
-      }
-    }
-
     //no modification && no forcing => return success
-    if (!forceInsert && changedFields.length === 0)
+    if (!forceInsert && this.getChangedFields().length === 0)
     {
       this.afterSave(true);
       return true;
@@ -268,6 +273,14 @@ export class CoreDbObject
         this.afterSave(false);
         return false;
       }
+    }
+
+    // Hooks may change additional fields or restore the original values.
+    const changedFields = this.getChangedFields();
+    if (!forceInsert && changedFields.length === 0)
+    {
+      this.afterSave(true);
+      return true;
     }
 
     //get a connector to make insert or update
@@ -433,8 +446,7 @@ export class CoreDbObject
 
     const sql =
         'INSERT INTO ' + this.getFullTableName() +
-      ' (' + columns.join(', ') + ')' +
-      ' VALUES (' + placeholders.join(', ') + ')' +
+      (columns.length ? ' (' + columns.join(', ') + ') VALUES (' + placeholders.join(', ') + ')' : ' DEFAULT VALUES') +
       ' RETURNING ' + returningColumns.join(', ');
 
     return { sql, params };
